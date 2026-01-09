@@ -20,7 +20,7 @@ const Home = () => {
     const fetchTasks = async () => {
       try {
         // Update the URL to match your backend port
-        const res = await axios.get("http://localhost:5000/api/tasks", {
+        const res = await axios.get("https://to-do-list-o6dw.onrender.com/api/tasks", {
           headers: { "auth-token": token }
         });
         setTasks(Array.isArray(res.data) ? res.data : []);
@@ -33,7 +33,7 @@ const Home = () => {
     e.preventDefault();
     try {
       // Update the URL to match your backend port
-      const res = await axios.post("http://localhost:5000/api/tasks", { title, description }, { headers: { "auth-token": token } });
+      const res = await axios.post("https://to-do-list-o6dw.onrender.com/api/tasks", { title, description }, { headers: { "auth-token": token } });
       setTasks([...tasks, res.data]);
       setTitle(""); setDescription("");
     } catch (err) { alert("Error adding task"); }
@@ -42,7 +42,7 @@ const Home = () => {
   const handleUpdate = async (id) => {
     try {
       // Update the URL to match your backend port
-      const res = await axios.put(`http://localhost:5000/api/tasks/${id}`, { title: editTitle, description: editDesc }, { headers: { "auth-token": token } });
+      const res = await axios.put(`https://to-do-list-o6dw.onrender.com/api/tasks/${id}`, { title: editTitle, description: editDesc }, { headers: { "auth-token": token } });
       setTasks(tasks.map(t => t._id === id ? res.data : t));
       setEditMode(null);
     } catch (err) { alert("Error updating task"); }
@@ -51,7 +51,7 @@ const Home = () => {
   const handleDelete = async (id) => {
     try {
       // Update the URL to match your backend port
-      await axios.delete(`http://localhost:5000/api/tasks/${id}`, { headers: { "auth-token": token } });
+      await axios.delete(`https://to-do-list-o6dw.onrender.com/api/tasks/${id}`, { headers: { "auth-token": token } });
       setTasks(tasks.filter(t => t._id !== id));
     } catch (err) { alert("Error deleting task"); }
   };

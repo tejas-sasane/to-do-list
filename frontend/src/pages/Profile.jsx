@@ -16,7 +16,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/getuser", {
+        const res = await axios.get("https://to-do-list-o6dw.onrender.com/api/auth/getuser", {
           headers: { "auth-token": token }
         });
         // Only populate the email, leave password blank
@@ -41,7 +41,7 @@ const Profile = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.put("http://localhost:5000/api/auth/updateuser", 
+      await axios.put("https://to-do-list-o6dw.onrender.com/api/auth/updateuser", 
         { email: formData.email, password: formData.password }, 
         { headers: { "auth-token": token } }
       );
